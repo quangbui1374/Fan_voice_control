@@ -11,7 +11,6 @@
 #define I2S_SD  32
 
 // ====== L298N (1 kênh) ======
-// ENA: PWM speed, IN1/IN2: direction
 #define ENA_PIN  4       // PWM pin
 #define IN1_PIN  16
 #define IN2_PIN  17 
@@ -22,7 +21,7 @@
 #define FAN_PWM_RES     8        // duty 0..255
 
 // ====== LCD I2C ======
-#define LCD_ADDR 0x27            // nếu không hiện -> 0x3F
+#define LCD_ADDR 0x27           
 #define LCD_COLS 16
 #define LCD_ROWS 2
 #define I2C_SDA  23
@@ -50,11 +49,9 @@ static void lcdSetStatus(const char* status) {
 }
 
 static void motorStop() {
-  // Có 2 cách, bạn chọn 1:
-  // Cách A: PWM=0 là đủ
+
   ledcWrite(FAN_PWM_CH, 0);
 
-  // Cách B: nhả cả 2 IN về LOW (coast)
   digitalWrite(IN1_PIN, LOW);
   digitalWrite(IN2_PIN, LOW);
 
@@ -64,7 +61,6 @@ static void motorStop() {
 }
 
 static void motorForwardPWM(uint8_t duty, const char* statusText) {
-  // 1 chiều cho quạt
   digitalWrite(IN1_PIN, HIGH);
   digitalWrite(IN2_PIN, LOW);
 
